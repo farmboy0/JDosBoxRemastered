@@ -890,7 +890,7 @@ public class JavaMapper {
         }
 
         void ActivateBind(/*Bits*/int _value, boolean ev_trigger, boolean skip_action) {
-            System.out.println("Triggered event: " + event.GetName());
+//            System.out.println("Triggered event: " + event.GetName());
             if (event.IsTrigger()) {
                 /* use value-boundary for on/off events */
                 if (_value > 25000) {
