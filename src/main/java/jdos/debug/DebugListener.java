@@ -67,6 +67,32 @@ public interface DebugListener {
         execution_start(eax, ebx, ecx, edx, esi, edi, ebp, eip, esp, cs, ds, es, fs, gs, ss);
     }
 
+    void execution_end(int eax, int ebx, int ecx, int edx, int esi, int edi, int ebp, int eip, int esp, int cs, int ds,
+        int es, int fs, int gs, int ss);
+
+    default void execution_end() {
+        int eax = CPU_Regs.reg_eax.dword;
+        int ebx = CPU_Regs.reg_ebx.dword;
+        int ecx = CPU_Regs.reg_ecx.dword;
+        int edx = CPU_Regs.reg_edx.dword;
+
+        int esi = CPU_Regs.reg_esi.dword;
+        int edi = CPU_Regs.reg_edi.dword;
+
+        int ebp = CPU_Regs.reg_ebp.dword;
+        int eip = CPU_Regs.reg_eip;
+        int esp = CPU_Regs.reg_esp.dword;
+
+        int cs = CPU_Regs.reg_csVal.dword;
+        int ds = CPU_Regs.reg_dsVal.dword;
+        int es = CPU_Regs.reg_esVal.dword;
+        int fs = CPU_Regs.reg_fsVal.dword;
+        int gs = CPU_Regs.reg_gsVal.dword;
+        int ss = CPU_Regs.reg_ssVal.dword;
+
+        execution_end(eax, ebx, ecx, edx, esi, edi, ebp, eip, esp, cs, ds, es, fs, gs, ss);
+    }
+
     void interrupt_start(int num, int type);
 
     void interrupt_exit();

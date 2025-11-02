@@ -62,6 +62,8 @@ public class Core_normal extends Prefix_66_0f {
                         CPU.CPU_Exception(6, 0);
                 }
             } while (result == RESTART);
+
+            Debug.listener.execution_end();
         }
         Flags.FillFlags();
         return Callback.CBRET_NONE;
