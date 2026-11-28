@@ -124,15 +124,4 @@ public class Core_normal extends Prefix_66_0f {
 
     public static void CPU_Core_Normal_Init() {
     }
-
-    public static class State {
-        public int s_opcode_index;
-        public int s_cseip;
-        public int s_prefixes;
-        public boolean EA16;
-        public int s_base_ds;
-        public int s_base_ss;
-        public int s_base_val_ds;
-        public boolean rep_zero;
-    }
 }

@@ -7,7 +7,7 @@ public class Core_full {
     static Vector state = new Vector();
 
     public static void pushState() {
-        Core_normal.State s = new Core_normal.State();
+        State s = new State();
         Core_normal.saveState(s);
         state.addElement(s);
     }
@@ -17,7 +17,7 @@ public class Core_full {
     }
 
     public static void popState() {
-        Core_normal.State s = (Core_normal.State) state.remove(state.size() - 1);
+        State s = (State) state.remove(state.size() - 1);
         Core_normal.loadState(s);
     }
 
