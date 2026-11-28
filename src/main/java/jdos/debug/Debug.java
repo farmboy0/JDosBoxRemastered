@@ -17,6 +17,11 @@ public class Debug {
         }
 
         @Override
+        public void execution_end(int eax, int ebx, int ecx, int edx, int esi, int edi, int ebp, int eip, int esp,
+            int cs, int ds, int es, int fs, int gs, int ss) {
+        }
+
+        @Override
         public void interrupt_start(int num, int type) {
         }
 
