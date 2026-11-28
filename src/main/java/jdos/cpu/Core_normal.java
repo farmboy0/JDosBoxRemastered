@@ -1,5 +1,6 @@
 package jdos.cpu;
 
+import jdos.cpu.CPU.CPU_Decoder;
 import jdos.cpu.core_normal.Prefix_66_0f;
 import jdos.debug.Debug;
 import jdos.hardware.Memory;
@@ -11,78 +12,8 @@ import jdos.types.LogTypes;
 public class Core_normal extends Prefix_66_0f {
     public static int start = 0;
 
-    public static final CPU.CPU_Decoder CPU_Core_Normal_Run = Core_normal::cpu_core_normal_run;
-    public static final CPU.CPU_Decoder CPU_Core_Normal_Trap_Run = Core_normal::cpu_core_normal_trap_run;
-
-    static int cpu_core_normal_run() {
-        while (CPU.CPU_Cycles-- > 0) {
-            LOADIP();
-            if (CPU.cpu.code.big) {
-                opcode_index = 0x200;
-                prefixes = 1;
-                EA16 = false;
-            } else {
-                opcode_index = 0;
-                prefixes = 0;
-                EA16 = true;
-            }
-            base_ds = CPU_Regs.reg_dsPhys.dword;
-            base_ss = CPU_Regs.reg_ssPhys.dword;
-            base_val_ds = ds;
-
-            Debug.listener.execution_start();
-
-            int result;
-            do {
-                int c = opcode_index + Fetchb();
-                if ((prefixes & PREFIX_LOCK) != 0) {
-                    if (Core.isInvalidLock(c & ~0x200)) {
-                        CPU.CPU_Exception(6, 0);
-                    }
-                    prefixes &= ~PREFIX_LOCK; // only check the prefix once
-                }
-
-                result = ops[c].call();
-                switch (result) {
-                    case HANDLED:
-                        SAVEIP();
-                        break;
-                    case RETURN:
-                        return returnValue;
-                    case CBRET_NONE:
-                        return Callback.CBRET_NONE;
-                    case DECODE_END:
-                        SAVEIP();
-                        Flags.FillFlags();
-                        return Callback.CBRET_NONE;
-                    case NOT_HANDLED, ILLEGAL_OPCODE:
-                        if (Config.C_DEBUG) {
-                            printInstruction();
-                        }
-                        CPU.CPU_Exception(6, 0);
-                }
-            } while (result == RESTART);
-
-            Debug.listener.execution_end();
-        }
-        Flags.FillFlags();
-        return Callback.CBRET_NONE;
-    }
-
-    static int cpu_core_normal_trap_run() {
-        /*Bits*/
-        int oldCycles = CPU.CPU_Cycles;
-        CPU.CPU_Cycles = 1;
-        CPU.cpu.trap_skip = false;
-
-        /*Bits*/
-        int ret = cpu_core_normal_run();
-        if (!CPU.cpu.trap_skip)
-            CPU.CPU_HW_Interrupt(1);
-        CPU.CPU_Cycles = oldCycles - 1;
-        CPU.cpudecoder = CPU_Core_Normal_Run;
-        return ret;
-    }
+    public static final CPU.CPU_Decoder CPU_Core_Normal_Run = new Cpu_Core_Normal_Run();
+    public static final CPU.CPU_Decoder CPU_Core_Normal_Trap_Run = new Cpu_Core_Normal_Trap_Run();
 
     private static void printInstruction() {
         if (Log.level > LogSeverities.LOG_NORMAL)
@@ -123,5 +54,81 @@ public class Core_normal extends Prefix_66_0f {
     }
 
     public static void CPU_Core_Normal_Init() {
+    }
+
+    private static class Cpu_Core_Normal_Run implements CPU_Decoder {
+        @Override
+        public int call() {
+            while (CPU.CPU_Cycles-- > 0) {
+                LOADIP();
+                if (CPU.cpu.code.big) {
+                    opcode_index = 0x200;
+                    prefixes = 1;
+                    EA16 = false;
+                } else {
+                    opcode_index = 0;
+                    prefixes = 0;
+                    EA16 = true;
+                }
+                base_ds = CPU_Regs.reg_dsPhys.dword;
+                base_ss = CPU_Regs.reg_ssPhys.dword;
+                base_val_ds = ds;
+
+                Debug.listener.execution_start();
+
+                int result;
+                do {
+                    int c = opcode_index + Fetchb();
+                    if ((prefixes & PREFIX_LOCK) != 0) {
+                        if (Core.isInvalidLock(c & ~0x200)) {
+                            CPU.CPU_Exception(6, 0);
+                        }
+                        prefixes &= ~PREFIX_LOCK; // only check the prefix once
+                    }
+
+                    result = ops[c].call();
+                    switch (result) {
+                        case HANDLED:
+                            SAVEIP();
+                            break;
+                        case RETURN:
+                            return returnValue;
+                        case CBRET_NONE:
+                            return Callback.CBRET_NONE;
+                        case DECODE_END:
+                            SAVEIP();
+                            Flags.FillFlags();
+                            return Callback.CBRET_NONE;
+                        case NOT_HANDLED, ILLEGAL_OPCODE:
+                            if (Config.C_DEBUG) {
+                                printInstruction();
+                            }
+                            CPU.CPU_Exception(6, 0);
+                    }
+                } while (result == RESTART);
+
+                Debug.listener.execution_end();
+            }
+            Flags.FillFlags();
+            return Callback.CBRET_NONE;
+        }
+    }
+
+    private static class Cpu_Core_Normal_Trap_Run implements CPU_Decoder {
+        @Override
+        public int call() {
+            /*Bits*/
+            int oldCycles = CPU.CPU_Cycles;
+            CPU.CPU_Cycles = 1;
+            CPU.cpu.trap_skip = false;
+
+            /*Bits*/
+            int ret = CPU_Core_Normal_Run.call();
+            if (!CPU.cpu.trap_skip)
+                CPU.CPU_HW_Interrupt(1);
+            CPU.CPU_Cycles = oldCycles - 1;
+            CPU.cpudecoder = CPU_Core_Normal_Run;
+            return ret;
+        }
     }
 }
