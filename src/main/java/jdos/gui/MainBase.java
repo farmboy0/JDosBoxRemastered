@@ -472,7 +472,6 @@ public class MainBase {
             }
 
             JavaMapper.MAPPER_Init();
-            JavaMapper.MAPPER_SaveBinds();
             while ((path = Dosbox.control.cmdline.FindString("-mapper", true)) != null) {
                 JavaMapper.MAPPER_LoadBinds(path);
             }

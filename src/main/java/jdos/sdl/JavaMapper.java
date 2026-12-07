@@ -1,8 +1,12 @@
 package jdos.sdl;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.InputStreamReader;
 import java.io.RandomAccessFile;
+import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Vector;
 
 import com.github.kwhat.jnativehook.keyboard.NativeKeyEvent;
@@ -533,24 +537,39 @@ public class JavaMapper {
     public static void MAPPER_SaveBinds() {
         String fileName = JavaMapper.mapperfile;
         try (RandomAccessFile saveFile = new RandomAccessFile(fileName, "rw")) {
-            String binds = MAPPER_Binds();
-            saveFile.write(binds.getBytes());
-            //change_action_text("Mapper file saved.",CLR_WHITE);
+            saveFile.setLength(0);
+            saveFile.write(MAPPER_Binds().getBytes(StandardCharsets.UTF_8));
         } catch (Exception e) {
             Log.log_msg("Can't open " + fileName + " for saving the mappings");
         }
     }
 
+    /** An existing mapper file is user data and is never overwritten; -erasemapper regenerates it. */
+    public static void MAPPER_EmitDefaultConfigIfAbsent() {
+        String fileName = JavaMapper.mapperfile;
+        if (fileName == null || fileName.length() == 0 || new File(fileName).exists())
+            return;
+        Log.log_msg("MAPPER: Writing default mapper settings to " + fileName);
+        MAPPER_SaveBinds();
+    }
+
     public static boolean MAPPER_LoadBinds(String fileName) {
         BufferedReader loadfile = null;
+        Set<CEvent> replaced = new HashSet<>();
         try {
             loadfile = new BufferedReader(new InputStreamReader(FileIOFactory.openStream(fileName)));
             String line;
-            // :TODO: test if readLine will work, fgets was the c code used
             while ((line = loadfile.readLine()) != null) {
+                CEvent event = FindEvent(line);
+                if (event == null)
+                    continue;
+                if (replaced.add(event)) {
+                    for (CBind bind : event.bindlist)
+                        bind.destroy();
+                    event.bindlist.clear();
+                }
                 CreateStringBind(line);
             }
-            loadfile.close();
         } catch (Exception e) {
             return false;
         } finally {
@@ -563,6 +582,14 @@ public class JavaMapper {
         }
         Log.log_msg("MAPPER: Loading mapper settings from " + fileName);
         return true;
+    }
+
+    private static CEvent FindEvent(String line) {
+        String eventname = StringHelper.StripWord(new StringRef(line.trim()));
+        for (CEvent it : events)
+            if (it.GetName().equals(eventname))
+                return it;
+        return null;
     }
 
     public static void MAPPER_CheckEvent(NativeKeyEvent event) {
@@ -580,13 +607,23 @@ public class JavaMapper {
         events.clear();
         buttons.clear();
         bindgroups.clear();
-        handlergroup.clear();
+        holdlist.clear();
+        last_clicked = null;
+        mapper.aevent = null;
+        mapper.abind = null;
+        /* handlergroup belongs to the handler-registering subsystems; only binds and state
+         * pointing into the replaced layout are discarded here. */
+        for (CHandlerEvent handler : handlergroup) {
+            handler.bindlist.clear();
+            handler.activity = handler.current_value = 0;
+            events.add(handler);
+        }
         // InitializeJoysticks();
         CreateLayout();
         CreateBindGroups();
-        if (!MAPPER_LoadBinds(JavaMapper.mapperfile)) {
-            CreateDefaultBinds();
-        }
+        CreateDefaultBinds();
+        if (!MAPPER_LoadBinds(JavaMapper.mapperfile))
+            MAPPER_EmitDefaultConfigIfAbsent();
 //        if (SDL_GetModState()& KMOD_CAPS) {
 //            for (CBindList_it bit=caps_lock_event->bindlist.begin();bit!=caps_lock_event->bindlist.end();bit++) {
 //    #if SDL_VERSION_ATLEAST(1, 2, 14)
