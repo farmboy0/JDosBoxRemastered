@@ -28,6 +28,8 @@ public class JavaMapperTest extends TestCase {
         oldPicQueue = Pic.pic_queue;
         if (Pic.pic_queue == null)
             Pic.pic_queue = new Pic.Pic_queue();
+        // Active modifiers survive MAPPER_Init, so leaked modifier state from an earlier test would skew the chords.
+        JavaMapper.mapper.mods = 0;
         JavaMapper.MAPPER_Init();
     }
 
@@ -36,6 +38,7 @@ public class JavaMapperTest extends TestCase {
         Files.deleteIfExists(new File(tempDir, "mapper.txt").toPath());
         Files.deleteIfExists(tempDir.toPath());
         JavaMapper.mapperfile = oldMapperFile;
+        JavaMapper.mapper.mods = 0;
         Pic.pic_queue = oldPicQueue;
     }
 
@@ -76,6 +79,11 @@ public class JavaMapperTest extends TestCase {
             NativeKeyEvent.CHAR_UNDEFINED, location);
     }
 
+    private static NativeKeyEvent released(int keyCode, int location) {
+        return new NativeKeyEvent(NativeKeyEvent.NATIVE_KEY_RELEASED, 0, keyCode, keyCode,
+            NativeKeyEvent.CHAR_UNDEFINED, location);
+    }
+
     public void testRegisteredHandlerGetsDefaultBind() {
         String event = "test1event";
         JavaMapper.MAPPER_AddHandler(pressed -> {
@@ -102,6 +110,91 @@ public class JavaMapperTest extends TestCase {
 
         KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_F6, NativeKeyEvent.KEY_LOCATION_STANDARD));
         assertTrue("the default Mod1 chord must invoke the registered handler", fired[0]);
+    }
+
+    private void assertModChordFires(int modifierKey, int mod, int modifierLocation, String event, String button) {
+        int[] hits = new int[1];
+        JavaMapper.MAPPER_AddHandler(pressedFn -> {
+            if (pressedFn)
+                hits[0]++;
+        }, NativeKeyEvent.VC_ENTER, mod, event, button);
+
+        JavaMapper.MAPPER_Init();
+
+        KeyboardKey.CheckEvent(pressed(modifierKey, modifierLocation));
+        assertEquals("pressing the modifier must arm Mod" + mod, mod, JavaMapper.mapper.mods);
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_ENTER, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        assertEquals("the Mod" + mod + " chord must fire once with the modifier at location " + modifierLocation, 1,
+            hits[0]);
+
+        KeyboardKey.CheckEvent(released(NativeKeyEvent.VC_ENTER, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        KeyboardKey.CheckEvent(released(modifierKey, modifierLocation));
+        assertEquals("releasing the modifier must disarm Mod" + mod, 0, JavaMapper.mapper.mods);
+    }
+
+    public void testMod1ChordFiresWithLeftControl() {
+        assertModChordFires(NativeKeyEvent.VC_CONTROL, Mapper.MMOD1, NativeKeyEvent.KEY_LOCATION_LEFT,
+            "test12ctrlleft", "test12ctrlleftbutton");
+    }
+
+    public void testMod1ChordFiresWithRightControl() {
+        assertModChordFires(NativeKeyEvent.VC_CONTROL, Mapper.MMOD1, NativeKeyEvent.KEY_LOCATION_RIGHT,
+            "test12ctrlright", "test12ctrlrightbutton");
+    }
+
+    public void testMod2ChordFiresWithLeftAlt() {
+        assertModChordFires(NativeKeyEvent.VC_ALT, Mapper.MMOD2, NativeKeyEvent.KEY_LOCATION_LEFT,
+            "test12altleft", "test12altleftbutton");
+    }
+
+    public void testMod2ChordFiresWithRightAlt() {
+        assertModChordFires(NativeKeyEvent.VC_ALT, Mapper.MMOD2, NativeKeyEvent.KEY_LOCATION_RIGHT,
+            "test12altright", "test12altrightbutton");
+    }
+
+    public void testDefaultModifierBindsCoverBothKeySides() throws Exception {
+        File mapper = mapperFile();
+        Files.deleteIfExists(mapper.toPath());
+
+        JavaMapper.MAPPER_Init();
+
+        String emitted = Files.readString(mapper.toPath(), StandardCharsets.UTF_8);
+        assertModifierCoversBothSides(emitted, "mod_1", NativeKeyEvent.VC_CONTROL);
+        assertModifierCoversBothSides(emitted, "mod_2", NativeKeyEvent.VC_ALT);
+    }
+
+    private static void assertModifierCoversBothSides(String binds, String eventName, int key) {
+        String line = lineFor(binds, eventName);
+        assertNotNull("the emitted config must contain " + eventName, line);
+        assertTrue(eventName + " must be bindable to the left key, but was: " + line,
+            line.contains("\"key " + key + " left\""));
+        assertTrue(eventName + " must be bindable to the right key, but was: " + line,
+            line.contains("\"key " + key + " right\""));
+    }
+
+    public void testReleasingLeftAltDisarmsMod2() {
+        int[] hits = new int[1];
+        String event = "test13releasealt";
+        JavaMapper.MAPPER_AddHandler(pressedFn -> {
+            if (pressedFn)
+                hits[0]++;
+        }, NativeKeyEvent.VC_ENTER, Mapper.MMOD2, event, "test13releasealtbutton");
+
+        JavaMapper.MAPPER_Init();
+
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_ALT, NativeKeyEvent.KEY_LOCATION_LEFT));
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_ENTER, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        assertEquals("armed left Alt must fire the Mod2 chord once", 1, hits[0]);
+
+        KeyboardKey.CheckEvent(released(NativeKeyEvent.VC_ENTER, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        KeyboardKey.CheckEvent(released(NativeKeyEvent.VC_ALT, NativeKeyEvent.KEY_LOCATION_LEFT));
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_ENTER, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        assertEquals("releasing left Alt must disarm Mod2", 1, hits[0]);
+
+        KeyboardKey.CheckEvent(released(NativeKeyEvent.VC_ENTER, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_ALT, NativeKeyEvent.KEY_LOCATION_LEFT));
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_ENTER, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        assertEquals("re-arming left Alt must fire the Mod2 chord again", 2, hits[0]);
     }
 
     public void testFunctionKeysTranslateToTheirOwnNativeCodes() {
@@ -183,12 +276,16 @@ public class JavaMapperTest extends TestCase {
 
         String mod1 = lineFor(binds, "mod_1");
         assertNotNull("Mod1 bind missing after init", mod1);
-        assertTrue("Mod1 must stay on the right control key, but was: " + mod1,
+        assertTrue("Mod1 must arm on the left control key, but was: " + mod1,
+            mod1.contains("\"key " + NativeKeyEvent.VC_CONTROL + " left\""));
+        assertTrue("Mod1 must arm on the right control key, but was: " + mod1,
             mod1.contains("\"key " + NativeKeyEvent.VC_CONTROL + " right\""));
 
         String mod2 = lineFor(binds, "mod_2");
         assertNotNull("Mod2 bind missing after init", mod2);
-        assertTrue("Mod2 must stay on the right alt key, but was: " + mod2,
+        assertTrue("Mod2 must arm on the left alt key, but was: " + mod2,
+            mod2.contains("\"key " + NativeKeyEvent.VC_ALT + " left\""));
+        assertTrue("Mod2 must arm on the right alt key, but was: " + mod2,
             mod2.contains("\"key " + NativeKeyEvent.VC_ALT + " right\""));
     }
 
@@ -330,14 +427,16 @@ public class JavaMapperTest extends TestCase {
             countBinds(lineFor(binds, "hand_" + event)));
     }
 
-    public void testReinitKeepsSingleKeyAndModifierBinds() {
+    public void testReinitKeepsSingleKeyAndBothModifierSides() {
         JavaMapper.MAPPER_Init();
 
         String binds = JavaMapper.MAPPER_Binds();
         assertEquals("key_a must stay one event line after re-init", 1, countLinesFor(binds, "key_a"));
         assertEquals("key_a must keep exactly one bind after re-init", 1, countBinds(lineFor(binds, "key_a")));
-        assertEquals("mod_1 must keep exactly one bind after re-init", 1, countBinds(lineFor(binds, "mod_1")));
-        assertEquals("mod_2 must keep exactly one bind after re-init", 1, countBinds(lineFor(binds, "mod_2")));
+        assertEquals("mod_1 must keep a bind for each key side after re-init", 2,
+            countBinds(lineFor(binds, "mod_1")));
+        assertEquals("mod_2 must keep a bind for each key side after re-init", 2,
+            countBinds(lineFor(binds, "mod_2")));
         assertEquals("mod_3 must stay unbound after re-init", 0, countBinds(lineFor(binds, "mod_3")));
     }
 }
