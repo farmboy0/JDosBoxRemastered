@@ -104,6 +104,62 @@ public class JavaMapperTest extends TestCase {
         assertTrue("the default Mod1 chord must invoke the registered handler", fired[0]);
     }
 
+    public void testFunctionKeysTranslateToTheirOwnNativeCodes() {
+        int[] mapKeys = { Mapper.MapKeys.MK_f1, Mapper.MapKeys.MK_f2, Mapper.MapKeys.MK_f3, Mapper.MapKeys.MK_f4,
+            Mapper.MapKeys.MK_f5, Mapper.MapKeys.MK_f6, Mapper.MapKeys.MK_f7, Mapper.MapKeys.MK_f8,
+            Mapper.MapKeys.MK_f9, Mapper.MapKeys.MK_f10, Mapper.MapKeys.MK_f11, Mapper.MapKeys.MK_f12 };
+        int[] nativeKeys = { NativeKeyEvent.VC_F1, NativeKeyEvent.VC_F2, NativeKeyEvent.VC_F3,
+            NativeKeyEvent.VC_F4, NativeKeyEvent.VC_F5, NativeKeyEvent.VC_F6, NativeKeyEvent.VC_F7,
+            NativeKeyEvent.VC_F8, NativeKeyEvent.VC_F9, NativeKeyEvent.VC_F10, NativeKeyEvent.VC_F11,
+            NativeKeyEvent.VC_F12 };
+
+        for (int i = 0; i < mapKeys.length; i++) {
+            assertEquals("MK_f" + (i + 1) + " must translate to its own native key code", nativeKeys[i],
+                KeyboardKey.translateMapKey(mapKeys[i]));
+        }
+    }
+
+    public void testF11AndF12HandlerBindsUseTheirOwnKeys() throws Exception {
+        boolean[] f11Fired = new boolean[1];
+        boolean[] f12Fired = new boolean[1];
+        String f11Event = "test11f11";
+        String f12Event = "test11f12";
+        JavaMapper.MAPPER_AddHandler(pressedFn -> f11Fired[0] = pressedFn, Mapper.MapKeys.MK_f11, Mapper.MMOD1,
+            f11Event, "test11f11button");
+        JavaMapper.MAPPER_AddHandler(pressedFn -> f12Fired[0] = pressedFn, Mapper.MapKeys.MK_f12, Mapper.MMOD1,
+            f12Event, "test11f12button");
+
+        File mapper = mapperFile();
+        Files.deleteIfExists(mapper.toPath());
+        JavaMapper.MAPPER_Init();
+
+        String emitted = Files.readString(mapper.toPath(), StandardCharsets.UTF_8);
+        String f11Line = lineFor(emitted, "hand_" + f11Event);
+        assertNotNull("the emitted config must contain the F11 handler bind", f11Line);
+        assertTrue("F11 must bind to its own native key code, but was: " + f11Line,
+            f11Line.contains("\"key " + NativeKeyEvent.VC_F11 + " mod1\""));
+        assertFalse("F11 must not bind to the key the arithmetic offset produced, but was: " + f11Line,
+            f11Line.contains("\"key " + NativeKeyEvent.VC_NUM_LOCK + " mod1\""));
+
+        String f12Line = lineFor(emitted, "hand_" + f12Event);
+        assertNotNull("the emitted config must contain the F12 handler bind", f12Line);
+        assertTrue("F12 must bind to its own native key code, but was: " + f12Line,
+            f12Line.contains("\"key " + NativeKeyEvent.VC_F12 + " mod1\""));
+        assertFalse("F12 must not bind to the key the arithmetic offset produced, but was: " + f12Line,
+            f12Line.contains("\"key " + NativeKeyEvent.VC_SCROLL_LOCK + " mod1\""));
+
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_CONTROL, NativeKeyEvent.KEY_LOCATION_RIGHT));
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_NUM_LOCK, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        assertFalse("Mod1+Num Lock must not fire the F11 handler", f11Fired[0]);
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_SCROLL_LOCK, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        assertFalse("Mod1+Scroll Lock must not fire the F12 handler", f12Fired[0]);
+
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_F11, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        assertTrue("Mod1+F11 must invoke the F11 handler", f11Fired[0]);
+        KeyboardKey.CheckEvent(pressed(NativeKeyEvent.VC_F12, NativeKeyEvent.KEY_LOCATION_STANDARD));
+        assertTrue("Mod1+F12 must invoke the F12 handler", f12Fired[0]);
+    }
+
     public void testReinitDoesNotDuplicateHandlerBinds() {
         String event = "test3event";
         JavaMapper.MAPPER_AddHandler(pressed -> {
