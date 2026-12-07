@@ -457,7 +457,6 @@ public class JavaMapper {
                 if (bind != null) {
                     event.AddBind(bind);
                     bind.SetFlags(bindline.value);
-                    break;
                 }
             }
         }
@@ -544,7 +543,10 @@ public class JavaMapper {
         }
     }
 
-    /** An existing mapper file is user data and is never overwritten; -erasemapper regenerates it. */
+    /**
+     * An existing mapper file is user data and is never overwritten; -erasemapper
+     * regenerates it.
+     */
     public static void MAPPER_EmitDefaultConfigIfAbsent() {
         String fileName = JavaMapper.mapperfile;
         if (fileName == null || fileName.length() == 0 || new File(fileName).exists())

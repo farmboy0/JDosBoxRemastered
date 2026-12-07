@@ -143,8 +143,10 @@ public class KeyboardKey {
     }
 
     public static void CreateDefaultBinds() {
-        JavaMapper.CreateStringBind("mod_1 \"key " + NativeKeyEvent.VC_CONTROL + " right\"");
-        JavaMapper.CreateStringBind("mod_2 \"key " + NativeKeyEvent.VC_ALT + " right\"");
+        JavaMapper.CreateStringBind("mod_1 \"key " + NativeKeyEvent.VC_CONTROL + " left\" \"key "
+            + NativeKeyEvent.VC_CONTROL + " right\"");
+        JavaMapper.CreateStringBind("mod_2 \"key " + NativeKeyEvent.VC_ALT + " left\" \"key " + NativeKeyEvent.VC_ALT
+            + " right\"");
     }
 
     public static int translateMapKey(int key) {
