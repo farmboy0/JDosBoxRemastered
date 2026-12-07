@@ -148,41 +148,27 @@ public class KeyboardKey {
     }
 
     public static int translateMapKey(int key) {
-        switch (key) {
-            case Mapper.MapKeys.MK_f1:
-            case Mapper.MapKeys.MK_f2:
-            case Mapper.MapKeys.MK_f3:
-            case Mapper.MapKeys.MK_f4:
-            case Mapper.MapKeys.MK_f5:
-            case Mapper.MapKeys.MK_f6:
-            case Mapper.MapKeys.MK_f7:
-            case Mapper.MapKeys.MK_f8:
-            case Mapper.MapKeys.MK_f9:
-            case Mapper.MapKeys.MK_f10:
-            case Mapper.MapKeys.MK_f11:
-            case Mapper.MapKeys.MK_f12:
-                key = NativeKeyEvent.VC_F1 + key - Mapper.MapKeys.MK_f1;
-                break;
-            case Mapper.MapKeys.MK_return:
-                key = NativeKeyEvent.VC_ENTER;
-                break;
-            case Mapper.MapKeys.MK_kpminus:
-                key = NativeKeyEvent.VC_MINUS;
-                break;
-            case Mapper.MapKeys.MK_scrolllock:
-                key = NativeKeyEvent.VC_SCROLL_LOCK;
-                break;
-            case Mapper.MapKeys.MK_pause:
-                key = NativeKeyEvent.VC_PAUSE;
-                break;
-            case Mapper.MapKeys.MK_printscreen:
-                key = NativeKeyEvent.VC_PRINTSCREEN;
-                break;
-            case Mapper.MapKeys.MK_home:
-                key = NativeKeyEvent.VC_HOME;
-                break;
-        }
-        return key;
+        return switch (key) {
+            case Mapper.MapKeys.MK_f1 -> NativeKeyEvent.VC_F1;
+            case Mapper.MapKeys.MK_f2 -> NativeKeyEvent.VC_F2;
+            case Mapper.MapKeys.MK_f3 -> NativeKeyEvent.VC_F3;
+            case Mapper.MapKeys.MK_f4 -> NativeKeyEvent.VC_F4;
+            case Mapper.MapKeys.MK_f5 -> NativeKeyEvent.VC_F5;
+            case Mapper.MapKeys.MK_f6 -> NativeKeyEvent.VC_F6;
+            case Mapper.MapKeys.MK_f7 -> NativeKeyEvent.VC_F7;
+            case Mapper.MapKeys.MK_f8 -> NativeKeyEvent.VC_F8;
+            case Mapper.MapKeys.MK_f9 -> NativeKeyEvent.VC_F9;
+            case Mapper.MapKeys.MK_f10 -> NativeKeyEvent.VC_F10;
+            case Mapper.MapKeys.MK_f11 -> NativeKeyEvent.VC_F11;
+            case Mapper.MapKeys.MK_f12 -> NativeKeyEvent.VC_F12;
+            case Mapper.MapKeys.MK_return -> NativeKeyEvent.VC_ENTER;
+            case Mapper.MapKeys.MK_kpminus -> NativeKeyEvent.VC_MINUS;
+            case Mapper.MapKeys.MK_scrolllock -> NativeKeyEvent.VC_SCROLL_LOCK;
+            case Mapper.MapKeys.MK_pause -> NativeKeyEvent.VC_PAUSE;
+            case Mapper.MapKeys.MK_printscreen -> NativeKeyEvent.VC_PRINTSCREEN;
+            case Mapper.MapKeys.MK_home -> NativeKeyEvent.VC_HOME;
+            default -> key;
+        };
     }
 
     public static void CheckEvent(NativeKeyEvent event) {
