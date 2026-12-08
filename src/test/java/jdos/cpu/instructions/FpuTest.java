@@ -55,6 +55,13 @@ public class FpuTest extends InstructionsTestSupport {
         Memory.mem_writed(MEM_BASE_DS + 8, 0xCDCDCDCD);
     }
 
+    private void fldf64(double d) {
+        newInstruction(0xdd);
+        pushIb(rm(true, 0, 0));
+        writeD(Double.doubleToRawLongBits(d));
+        decoder.call();
+    }
+
     private byte rm(boolean ea, int group, int sub) {
         int result = (group & 7) << 3 | sub & 7;
         if (!ea)
@@ -812,6 +819,18 @@ public class FpuTest extends InstructionsTestSupport {
         pushIb(rm(false, 4, 5));
         decoder.call();
         assertTest(0x200 | 0x400);
+
+        fldf64(Double.MIN_VALUE);
+        newInstruction(0xd9);
+        pushIb(rm(false, 4, 5));
+        decoder.call();
+        assertTest(0x4000 | 0x400);
+
+        fldf64(-Double.MIN_VALUE);
+        newInstruction(0xd9);
+        pushIb(rm(false, 4, 5));
+        decoder.call();
+        assertTest(0x200 | 0x4000 | 0x400);
     }
 
     @Test
