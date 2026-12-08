@@ -5,7 +5,6 @@ import jdos.fpu.FPU;
 import jdos.hardware.Memory;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertTrue;
@@ -444,7 +443,6 @@ public class FpuTest extends InstructionsTestSupport {
         doF32Com();
     }
 
-    @Ignore("FIXME: inherited from master; failing assertion in the F32Com soft-float path")
     @Test
     public void testF32ComSoft() {
         FPU.softFPU = true;
@@ -491,7 +489,6 @@ public class FpuTest extends InstructionsTestSupport {
         doF32ComP();
     }
 
-    @Ignore("FIXME: inherited from master; failing assertion in the F32Com soft-float path")
     @Test
     public void testF32ComSoftP() {
         FPU.softFPU = true;
@@ -773,7 +770,6 @@ public class FpuTest extends InstructionsTestSupport {
         doFTST();
     }
 
-    @Ignore("FIXME: inherited from master; failing assertion in the soft-float path")
     @Test
     public void testFTSTSoft() {
         FPU.softFPU = true;
@@ -824,7 +820,6 @@ public class FpuTest extends InstructionsTestSupport {
         doFXAM();
     }
 
-    @Ignore("FIXME: inherited from master; failing assertion in the soft-float path")
     @Test
     public void testFXAMSoft() {
         FPU.softFPU = true;
