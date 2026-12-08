@@ -7,13 +7,18 @@ import jdos.hardware.IoHandler;
 import jdos.hardware.Memory;
 import jdos.hardware.RAM;
 
-public class testPrefix_none extends InstructionsTestCase {
+import org.junit.Test;
+
+import static org.junit.Assert.assertTrue;
+
+public class PrefixNoneTest extends InstructionsTestSupport {
     // 0x6e
     //OUTSB
     private static int result;
 
     // 0x00
     // ADD Eb,Gb
+    @Test
     public void testAddEbGb() {
         runRegsb((byte) 0x00, 1, 2, false, 3, 2);
         runRegb((byte) 0x00, 1, -2, false, -1);
@@ -27,6 +32,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x01
     // ADD Ew,Gw
+    @Test
     public void testAddEwGw() {
         runRegsw((byte) 0x01, 1001, 2, false, 1003, 2002);
         runRegw((byte) 0x01, 1, -2, false, -1);
@@ -40,6 +46,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x02
     // ADD Gb,Eb
+    @Test
     public void testAddGbEb() {
         runRegsb((byte) 0x02, 1, 2, true, 3, 2);
         runRegb((byte) 0x02, 1, -2, true, -1);
@@ -53,6 +60,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x03
     // ADD Gw,Ew
+    @Test
     public void testAddGwEw() {
         runRegsw((byte) 0x03, 1001, 2, true, 1003, 2002);
         runRegw((byte) 0x03, 1, -2, true, -1);
@@ -66,6 +74,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x04
     // ADD AL,Ib
+    @Test
     public void testAddAlIb() {
         newInstruction(0x04);
         CPU_Regs.reg_eax.low(1);
@@ -100,6 +109,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x05
     // ADD AX,Iw
+    @Test
     public void testAddAxIw() {
         newInstruction(0x05);
         CPU_Regs.reg_eax.word(1);
@@ -134,6 +144,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x06
     //PUSH ES
+    @Test
     public void testPushES() {
         newInstruction(0x06);
         CPU_Regs.reg_esp.dword(0x100);
@@ -145,6 +156,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x07
     //POP ES
+    @Test
     public void testPopES() {
         newInstruction(0x07);
         CPU_Regs.reg_esp.dword(0xFE);
@@ -156,6 +168,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x08
     //OR Eb,Gb
+    @Test
     public void testOrEbGb() {
         runRegsb((byte) 0x08, 1, 2, false, 3, 1);
         runRegb((byte) 0x08, 0, 0, false, 0);
@@ -166,6 +179,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x09
     //OR Ew,Gw
+    @Test
     public void testOrEwGw() {
         runRegsw((byte) 0x09, 1, 2, false, 3, 1);
         runRegw((byte) 0x09, 0, 0, false, 0);
@@ -176,6 +190,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x0A
     //OR Gb,Eb
+    @Test
     public void testOrGbEb() {
         runRegsb((byte) 0x0a, 1, 2, true, 3, 1);
         runRegb((byte) 0x0a, 0, 0, true, 0);
@@ -186,6 +201,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x0B
     //OR Gw,Ew
+    @Test
     public void testOrGwEw() {
         runRegsw((byte) 0x0b, 1, 2, true, 3, 1);
         runRegw((byte) 0x0b, 0, 0, true, 0);
@@ -196,6 +212,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x0C
     //OR AL,Ib
+    @Test
     public void testOrdAlIb() {
         newInstruction(0x0C);
         CPU_Regs.reg_eax.low(1);
@@ -219,6 +236,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x0D
     //OR AX,Iw
+    @Test
     public void testOrAxIw() {
         newInstruction(0x0D);
         CPU_Regs.reg_eax.word(1);
@@ -247,6 +265,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x0E
     //PUSH CS
+    @Test
     public void testPushCS() {
         newInstruction(0x0E);
         CPU_Regs.reg_esp.dword(0x100);
@@ -259,6 +278,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x10
     //ADC Eb,Gb
+    @Test
     public void testAdcEbGb() {
         runRegsb((byte) 0x10, 1, 2, false, 3, 2);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -274,6 +294,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x11
     //ADC Ew,Gw
+    @Test
     public void testAdcEwGw() {
         runRegsw((byte) 0x11, 1, 2, false, 3, 2);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -289,6 +310,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x12
     //ADC Gb,Eb
+    @Test
     public void testAdcGbEb() {
         runRegsb((byte) 0x12, 1, 2, true, 3, 2);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -304,6 +326,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x13
     //ADC Gw,Ew
+    @Test
     public void testAdcGwEw() {
         runRegsw((byte) 0x13, 1, 2, true, 3, 2);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -319,6 +342,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x14
     //ADC AL,Ib
+    @Test
     public void testAdcAlIb() {
         newInstruction(0x14);
         CPU_Regs.reg_eax.low(1);
@@ -355,6 +379,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x15
     //ADC AX,Iw
+    @Test
     public void testAdcAxIw() {
         newInstruction(0x15);
         CPU_Regs.reg_eax.word(1);
@@ -391,6 +416,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x16
     //PUSH SS
+    @Test
     public void testPushSS() {
         newInstruction(0x16);
         CPU_Regs.reg_esp.dword(0x100);
@@ -403,6 +429,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x17
     //POP SS
+    @Test
     public void testPopSS() {
         newInstruction(0x17);
         nop();
@@ -415,6 +442,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x18
     //SBB Eb,Gb
+    @Test
     public void testSbbEbGb() {
         runRegsb((byte) 0x18, 3, 2, false, 1, 0);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -431,6 +459,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x19
     //SBB Ew,Gw
+    @Test
     public void testSbbEwGw() {
         runRegsw((byte) 0x19, 3, 2, false, 1, 0);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -449,6 +478,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x1a
     //SBB Gb,Eb
+    @Test
     public void testSbbGbEb() {
         runRegsb((byte) 0x1a, 2, 3, true, 1, 0);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -467,6 +497,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x1b
     //SBB Gw,Ew
+    @Test
     public void testSbbGwEw() {
         runRegsw((byte) 0x1b, 2, 3, true, 1, 0);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -485,6 +516,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x1c
     //SBB AL,Ib
+    @Test
     public void testSbbAlIb() {
         newInstruction(0x1c);
         CPU_Regs.reg_eax.low(3);
@@ -525,6 +557,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x1d
     //SBB AX,Iw
+    @Test
     public void testSbbAxIw() {
         newInstruction(0x1d);
         CPU_Regs.reg_eax.word(3);
@@ -565,6 +598,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x1E
     //PUSH DS
+    @Test
     public void testPushDS() {
         newInstruction(0x1E);
         CPU_Regs.reg_esp.dword(0x100);
@@ -577,6 +611,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x1F
     //POP DS
+    @Test
     public void testPopDS() {
         newInstruction(0x1F);
         CPU_Regs.reg_esp.dword(0xFE);
@@ -588,6 +623,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x20
     // AND Eb,Gb
+    @Test
     public void testAndEbGb() {
         runRegsb((byte) 0x20, 1, 2, false, 0, 1);
         runRegb((byte) 0x20, 1, -1, false, 1);
@@ -598,6 +634,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x21
     // AND Ew,Gw
+    @Test
     public void testAndEwGw() {
         runRegsw((byte) 0x21, 1, 2, false, 0, 1);
         runRegw((byte) 0x21, 1, -1, false, 1);
@@ -608,6 +645,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x22
     // AND Gb,Eb
+    @Test
     public void testAndGbEb() {
         runRegsb((byte) 0x22, 1, 2, true, 0, 1);
         runRegb((byte) 0x22, 1, -1, true, 1);
@@ -618,6 +656,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x23
     // AND Gw,Ew
+    @Test
     public void testAndGwEw() {
         runRegsw((byte) 0x23, 1, 2, true, 0, 1);
         runRegw((byte) 0x23, 1, -1, true, 1);
@@ -628,6 +667,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x24
     // AND AL,Ib
+    @Test
     public void testAndAlIb() {
         newInstruction(0x24);
         CPU_Regs.reg_eax.low(1);
@@ -664,6 +704,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x25
     // AND AX,Iw
+    @Test
     public void testAndAxIw() {
         newInstruction(0x25);
         CPU_Regs.reg_eax.word(1);
@@ -700,6 +741,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     //0x26
     //SEG ES
+    @Test
     public void testSegES() {
         assertTrue(RAM.readbs(MEM_BASE_DS) == 0);
         newInstruction(0x88);
@@ -722,6 +764,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     //0x27
     //DAA
+    @Test
     public void testDaa() {
         newInstruction(0x27);
         CPU_Regs.reg_eax.dword(0x09);
@@ -754,6 +797,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x28
     //SUB Eb,Gb
+    @Test
     public void testSubEbGb() {
         runRegsb((byte) 0x28, 3, 2, false, 1, 0);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -771,6 +815,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x29
     //SUB Ew,Gw
+    @Test
     public void testSubEwGw() {
         runRegsw((byte) 0x29, 3, 2, false, 1, 0);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -788,6 +833,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x2a
     //SUB Gb,Eb
+    @Test
     public void testSubGbEb() {
         runRegsb((byte) 0x2a, 2, 3, true, 1, 0);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -805,6 +851,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x2b
     //SUB Gw,Ew
+    @Test
     public void testSubGwEw() {
         runRegsw((byte) 0x2b, 2, 3, true, 1, 0);
         if (!jdos.cpu.core_dynamic.Compiler.alwayUseFastVersion)
@@ -822,6 +869,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x2c
     //SUB AL,Ib
+    @Test
     public void testSubAlIb() {
         newInstruction(0x2c);
         CPU_Regs.reg_eax.low(3);
@@ -861,6 +909,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x2d
     //SUB AX,Iw
+    @Test
     public void testSubAxIw() {
         newInstruction(0x2d);
         CPU_Regs.reg_eax.word(3);
@@ -900,6 +949,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     //0x2e
     //SEG CS
+    @Test
     public void testSegCS() {
         assertTrue(RAM.readbs(MEM_BASE_DS) == 0);
         newInstruction(0x88);
@@ -923,6 +973,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x2f
     //DAS
+    @Test
     public void testDas() {
         newInstruction(0x2f);
         CPU_Regs.reg_eax.dword(0x09);
@@ -948,6 +999,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x30
     // XOR Eb,Gb
+    @Test
     public void testXorEbGb() {
         runRegsb((byte) 0x30, 1, 2, false, 3, 0);
         runRegb((byte) 0x30, 1, -1, false, 254);
@@ -957,6 +1009,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x31
     // XOR Ew,Gw
+    @Test
     public void testXorEwGw() {
         runRegsw((byte) 0x31, 1, 2, false, 3, 0);
         runRegw((byte) 0x31, 1, -1, false, 0xFFFE);
@@ -966,6 +1019,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x32
     // XOR Gb,Eb
+    @Test
     public void testXorGbEb() {
         runRegsb((byte) 0x32, 1, 2, true, 3, 0);
         runRegb((byte) 0x32, 1, -1, true, 254);
@@ -975,6 +1029,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x33
     // XOR Gw,Ew
+    @Test
     public void testXorGwEw() {
         runRegsw((byte) 0x33, 1, 2, true, 3, 0);
         runRegw((byte) 0x33, 1, -1, true, 0xFFFE);
@@ -984,6 +1039,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x34
     // XOR AL,Ib
+    @Test
     public void testXorAlIb() {
         newInstruction(0x34);
         CPU_Regs.reg_eax.low(1);
@@ -1014,6 +1070,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x35
     // XOR AX,Iw
+    @Test
     public void testXorAxIw() {
         newInstruction(0x35);
         CPU_Regs.reg_eax.word(1);
@@ -1047,6 +1104,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     //0x36
     //SEG SS
+    @Test
     public void testSegSS() {
         // base_ds point to DS
         assertTrue(RAM.readbs(MEM_BASE_DS) == 0);
@@ -1069,6 +1127,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x37
     //AAA
+    @Test
     public void testAaa() {
         newInstruction(0x37);
         CPU_Regs.reg_eax.dword(0x09);
@@ -1094,6 +1153,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x38
     //CMP Eb,Gb
+    @Test
     public void testCmpEbGb() {
         runRegsbFlagsLess((byte) 0x38, 2, 3);
         runRegbFlags((byte) 0x38, 128, 192, -1);
@@ -1106,6 +1166,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x39
     //CMP Ew,Gw
+    @Test
     public void testCmpEwGw() {
         runRegswFlagsLess((byte) 0x39, 2, 3);
         runRegwFlags((byte) 0x39, 0x8000, 0xC000, -1);
@@ -1118,6 +1179,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x3a
     //CMP Gb,Eb
+    @Test
     public void testCmpGbEb() {
         runRegsbFlagsLess((byte) 0x3a, 3, 2);
         runRegbFlags((byte) 0x3a, 128, 192, 1);
@@ -1130,6 +1192,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x3b
     //CMP Gw,Ew
+    @Test
     public void testCmpGwEw() {
         runRegswFlagsLess((byte) 0x3b, 3, 2);
         runRegwFlags((byte) 0x3b, 0x8000, 0xC000, 1);
@@ -1142,6 +1205,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x3c
     //CMP AL,Ib
+    @Test
     public void testCmpAlIb() {
         newInstruction(0x3c);
         CPU_Regs.reg_eax.low(3);
@@ -1174,6 +1238,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x3d
     //CMP AX,Iw
+    @Test
     public void testCmpAxIw() {
         newInstruction(0x3d);
         CPU_Regs.reg_eax.word(3);
@@ -1206,6 +1271,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     //0x3E
     //SEG DS
+    @Test
     public void testSegDS() {
         // base_ds point to DS
         assertTrue(RAM.readbs(MEM_BASE_SS) == 0);
@@ -1229,6 +1295,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x3F
     //AAS
+    @Test
     public void testAas() {
         newInstruction(0x3F);
         CPU_Regs.reg_eax.dword(0x09);
@@ -1269,48 +1336,56 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x40
     //INC AX
+    @Test
     public void testIncAx() {
         incWord(0x40, CPU_Regs.reg_eax);
     }
 
     // 0x41
     //INC CX
+    @Test
     public void testIncCx() {
         incWord(0x41, CPU_Regs.reg_ecx);
     }
 
     // 0x42
     //INC DX
+    @Test
     public void testIncDx() {
         incWord(0x42, CPU_Regs.reg_edx);
     }
 
     // 0x43
     //INC BX
+    @Test
     public void testIncBx() {
         incWord(0x43, CPU_Regs.reg_ebx);
     }
 
     // 0x44
     //INC SP
+    @Test
     public void testIncSp() {
         incWord(0x44, CPU_Regs.reg_esp);
     }
 
     // 0x45
     //INC BP
+    @Test
     public void testIncBp() {
         incWord(0x45, CPU_Regs.reg_ebp);
     }
 
     // 0x46
     //INC SI
+    @Test
     public void testIncSi() {
         incWord(0x46, CPU_Regs.reg_esi);
     }
 
     // 0x47
     //INC DI
+    @Test
     public void testIncDi() {
         incWord(0x47, CPU_Regs.reg_edi);
     }
@@ -1332,48 +1407,56 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x48
     //DEC AX
+    @Test
     public void testDecAx() {
         decWord(0x48, CPU_Regs.reg_eax);
     }
 
     // 0x49
     //DEC CX
+    @Test
     public void testDecCx() {
         decWord(0x49, CPU_Regs.reg_ecx);
     }
 
     // 0x4A
     //DEC DX
+    @Test
     public void testDecDx() {
         decWord(0x4A, CPU_Regs.reg_edx);
     }
 
     // 0x4B
     //DEC BX
+    @Test
     public void testDecBx() {
         decWord(0x4B, CPU_Regs.reg_ebx);
     }
 
     // 0x4C
     //DEC SP
+    @Test
     public void testDecSp() {
         decWord(0x4C, CPU_Regs.reg_esp);
     }
 
     // 0x4D
     //DEC BP
+    @Test
     public void testDecBp() {
         decWord(0x4D, CPU_Regs.reg_ebp);
     }
 
     // 0x4E
     //DEC SI
+    @Test
     public void testDecSi() {
         decWord(0x4E, CPU_Regs.reg_esi);
     }
 
     // 0x4F
     //DEC DI
+    @Test
     public void testDecDi() {
         decWord(0x4F, CPU_Regs.reg_edi);
     }
@@ -1391,30 +1474,35 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x50
     //PUSH AX
+    @Test
     public void testPushAx() {
         pushWord(0x50, CPU_Regs.reg_eax);
     }
 
     // 0x51
     //PUSH CX
+    @Test
     public void testPushCx() {
         pushWord(0x51, CPU_Regs.reg_ecx);
     }
 
     // 0x52
     //PUSH DX
+    @Test
     public void testPushDx() {
         pushWord(0x52, CPU_Regs.reg_edx);
     }
 
     // 0x53
     //PUSH BX
+    @Test
     public void testPushBx() {
         pushWord(0x53, CPU_Regs.reg_ebx);
     }
 
     // 0x54
     //PUSH SP
+    @Test
     public void testPushSp() {
         newInstruction(0x54);
         CPU_Regs.reg_esp.dword(0x100);
@@ -1427,18 +1515,21 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x55
     //PUSH BP
+    @Test
     public void testPushBp() {
         pushWord(0x55, CPU_Regs.reg_ebp);
     }
 
     // 0x56
     //PUSH SI
+    @Test
     public void testPushSi() {
         pushWord(0x56, CPU_Regs.reg_esi);
     }
 
     // 0x57
     //PUSH DI
+    @Test
     public void testPushDi() {
         pushWord(0x57, CPU_Regs.reg_edi);
     }
@@ -1456,30 +1547,35 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x58
     //POP AX
+    @Test
     public void testPopAx() {
         popWord(0x58, CPU_Regs.reg_eax);
     }
 
     // 0x59
     //POP CX
+    @Test
     public void testPopCx() {
         popWord(0x59, CPU_Regs.reg_ecx);
     }
 
     // 0x5A
     //POP DX
+    @Test
     public void testPopDx() {
         popWord(0x5A, CPU_Regs.reg_edx);
     }
 
     // 0x5B
     //POP BX
+    @Test
     public void testPopBx() {
         popWord(0x5B, CPU_Regs.reg_ebx);
     }
 
     // 0x5C
     //POP SP
+    @Test
     public void testPopSp() {
         newInstruction(0x5c);
         CPU_Regs.reg_esp.dword(0xFE);
@@ -1491,24 +1587,28 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x5D
     //POP BP
+    @Test
     public void testPopBp() {
         popWord(0x5D, CPU_Regs.reg_ebp);
     }
 
     // 0x5E
     //POP SI
+    @Test
     public void testPopSi() {
         popWord(0x5E, CPU_Regs.reg_esi);
     }
 
     // 0x5F
     //POP DI
+    @Test
     public void testPopDi() {
         popWord(0x5F, CPU_Regs.reg_edi);
     }
 
     // 0x60
     //PUSHA
+    @Test
     public void testPushA() {
         newInstruction(0x60);
         CPU_Regs.reg_esp.dword(0x100);
@@ -1542,6 +1642,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x61
     //POPA
+    @Test
     public void testPopA() {
         newInstruction(0x61);
         CPU_Regs.reg_esp.dword(0xF0);
@@ -1575,6 +1676,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x62
     //BOUND
+    @Test
     public void testBound() {
         newInstruction(0x62);
         pushIb((byte) 0xC0);
@@ -1627,6 +1729,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x63
     //ARPL Ew,Rw
+    @Test
     public void testArplEwRw() {
         newInstruction(0x63);
         pushIb((byte) 0xC1);
@@ -1652,6 +1755,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     //0x64
     //SEG FS
+    @Test
     public void testSegFS() {
         assertTrue(RAM.readbs(MEM_BASE_DS) == 0);
         newInstruction(0x88);
@@ -1678,6 +1782,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     //0x65
     //SEG GS
+    @Test
     public void testSegGS() {
         assertTrue(RAM.readbs(MEM_BASE_DS) == 0);
         newInstruction(0x88);
@@ -1701,6 +1806,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x67
     //Address Size Prefix
+    @Test
     public void testAddressSizePrefix() {
         assertTrue(RAM.readbs(MEM_BASE_DS + 0x10000) == 0);
         newInstruction(0x67);
@@ -1715,6 +1821,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x68
     //PUSH Iw
+    @Test
     public void testPushIw() {
         newInstruction(0x68);
         CPU_Regs.reg_esp.dword(0x100);
@@ -1729,6 +1836,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x69
     //IMUL Gw,Ew,Iw
+    @Test
     public void testImulGwEwIw() {
         newInstruction(0x69);
         pushIb((byte) 0xC1);
@@ -1771,6 +1879,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x6a
     //PUSH Ib
+    @Test
     public void testPushIb() {
         newInstruction(0x6a);
         CPU_Regs.reg_esp.dword(0x100);
@@ -1784,6 +1893,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x6b
     //IMUL Gw,Ew,Ib
+    @Test
     public void testImulGwEwIb() {
         newInstruction(0x6b);
         pushIb((byte) 0xC1);
@@ -1825,6 +1935,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x6c
     //INSB
+    @Test
     public void testInsb() {
         newInstruction(0x6c);
         CPU_Regs.reg_edx.word(17000);
@@ -1841,6 +1952,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x6d
     //INSW
+    @Test
     public void testInsw() {
         newInstruction(0x6d);
         CPU_Regs.reg_edx.word(17000);
@@ -1855,6 +1967,7 @@ public class testPrefix_none extends InstructionsTestCase {
         RAM.writew(CPU_Regs.reg_esPhys.dword, 0);
     }
 
+    @Test
     public void testOutsb() {
         newInstruction(0x6e);
         CPU_Regs.reg_edx.word(17000);
@@ -1872,6 +1985,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x6f
     //OUTSW
+    @Test
     public void testOutsw() {
         newInstruction(0x6f);
         CPU_Regs.reg_edx.word(17000);
@@ -2003,6 +2117,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x70
     //JO
+    @Test
     public void testJo() {
         CPU_Regs.flags = 0;
         doJump(0x70, CPU_Regs.OF, true);
@@ -2010,6 +2125,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x71
     //JNO
+    @Test
     public void testJno() {
         CPU_Regs.flags = 0;
         doJump(0x71, CPU_Regs.OF, false);
@@ -2017,6 +2133,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x72
     //JB
+    @Test
     public void testJb() {
         CPU_Regs.flags = 0;
         CPU_Regs.SETFLAGBIT(CPU_Regs.ZF, true);
@@ -2027,6 +2144,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x73
     //JNB
+    @Test
     public void testJnb() {
         CPU_Regs.flags = 0;
         CPU_Regs.SETFLAGBIT(CPU_Regs.ZF, true);
@@ -2037,6 +2155,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x74
     //JZ
+    @Test
     public void testJz() {
         CPU_Regs.flags = 0;
         doJump(0x74, CPU_Regs.ZF, true);
@@ -2044,6 +2163,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x75
     //JNZ
+    @Test
     public void testJnz() {
         CPU_Regs.flags = 0;
         doJump(0x75, CPU_Regs.ZF, false);
@@ -2051,6 +2171,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x76
     //JBE
+    @Test
     public void testJbe() {
         CPU_Regs.flags = 0;
         doJumpOr(0x76, CPU_Regs.CF, CPU_Regs.ZF, true);
@@ -2058,6 +2179,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x77
     //JNBE
+    @Test
     public void testJnbe() {
         CPU_Regs.flags = 0;
         doJumpOr(0x77, CPU_Regs.CF, CPU_Regs.ZF, false);
@@ -2065,6 +2187,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x78
     //JS
+    @Test
     public void testJs() {
         CPU_Regs.flags = 0;
         doJump(0x78, CPU_Regs.SF, true);
@@ -2072,6 +2195,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x79
     //JNS
+    @Test
     public void testJns() {
         CPU_Regs.flags = 0;
         doJump(0x79, CPU_Regs.SF, false);
@@ -2079,6 +2203,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x7a
     //JP
+    @Test
     public void testJp() {
         CPU_Regs.flags = 0;
         doJump(0x7a, CPU_Regs.PF, true);
@@ -2086,6 +2211,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x7b
     //JNP
+    @Test
     public void testJnp() {
         CPU_Regs.flags = 0;
         doJump(0x7b, CPU_Regs.PF, false);
@@ -2093,6 +2219,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x7c
     //JL
+    @Test
     public void testJl() {
         CPU_Regs.flags = 0;
         doJumpEqual(0x7c, CPU_Regs.SF, CPU_Regs.OF, false);
@@ -2100,6 +2227,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x7d
     //JNL
+    @Test
     public void testJnl() {
         CPU_Regs.flags = 0;
         doJumpEqual(0x7d, CPU_Regs.SF, CPU_Regs.OF, true);
@@ -2107,6 +2235,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x7e
     //JL
+    @Test
     public void testJle() {
         CPU_Regs.flags = 0;
         CPU_Regs.SETFLAGBIT(CPU_Regs.ZF, false);
@@ -2124,6 +2253,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x7f
     //JNL
+    @Test
     public void testJnle() {
         CPU_Regs.flags = 0;
         CPU_Regs.SETFLAGBIT(CPU_Regs.ZF, false);
@@ -2141,6 +2271,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x80
     //Grpl Eb,Ib
+    @Test
     public void testGroup1EbIb() {
         // ADDB
         runRegsbi((byte) 0x80, (byte) 0, 1, (byte) 2, 3);
@@ -2224,6 +2355,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x81
     //Grpl Ew,Iw
+    @Test
     public void testGroup1EwIw() {
         // ADD
         runRegswi((byte) 0x81, (byte) 0, 1001, 2, 1003);
@@ -2309,6 +2441,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x83
     //Grpl Ew,Ix
+    @Test
     public void testGroup1EwIx() {
         // ADD
         runRegswix((byte) 0x83, (byte) 0, 1001, (byte) 2, 1003);
@@ -2394,6 +2527,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x84
     //TEST Eb,Gb
+    @Test
     public void testTestEbGb() {
         newInstruction(0x84);
         pushIb((byte) 0xC1);
@@ -2455,6 +2589,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x85
     //TEST Ew,Gw
+    @Test
     public void testTestEwGw() {
         newInstruction(0x85);
         pushIb((byte) 0xC1);
@@ -2516,6 +2651,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x86
     //XCHG Eb,Gb
+    @Test
     public void testXchgEbGb() {
         runRegsb((byte) 0x86, 0xF0, 0x0F, false, 0x0F, 0xF0);
         runRegsb((byte) 0x86, 0xF0, 0x0F, true, 0xF0, 0xF0);
@@ -2524,6 +2660,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x87
     //XCHG Ew,Gw
+    @Test
     public void testXchgEwGw() {
         runRegsw((byte) 0x87, 0xFF00, 0x00FF, false, 0x00FF, 0xFF00);
         runRegsw((byte) 0x87, 0xFF00, 0x00FF, true, 0xFF00, 0xFF00);
@@ -2532,6 +2669,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x88
     //MOV Eb,Gb
+    @Test
     public void testMovEbGb() {
         runRegsb((byte) 0x88, 0x00, 0x0F, false, 0x0F, 0x00);
         runRegb((byte) 0x88, 1, 2, false, 2);
@@ -2539,6 +2677,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x89
     //MOV Ew,Gw
+    @Test
     public void testMovEwGw() {
         runRegsw((byte) 0x89, 0x00, 0x0FFF, false, 0x0FFF, 0x00);
         runRegw((byte) 0x89, 0x1AB, 0x2CE, false, 0x2CE);
@@ -2546,6 +2685,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x8A
     //MOV Gb,Eb
+    @Test
     public void testMovGbEb() {
         runRegsb((byte) 0x8a, 0x0F, 0x00, true, 0x0F, 0x0F);
         runRegb((byte) 0x8a, 1, 2, true, 1);
@@ -2553,6 +2693,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x8b
     //MOV Gw,Ew
+    @Test
     public void testMovGwEw() {
         runRegsw((byte) 0x8b, 0x0FFF, 0x00, true, 0x0FFF, 0x0FFF);
         runRegw((byte) 0x8b, 0x1AB, 0x2CD, true, 0x1AB);
@@ -2560,6 +2701,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x8c
     //Mov Ew,Sw
+    @Test
     public void testMovEwSw() {
         newInstruction(0x8c);
         pushIb((byte) 0xC0);
@@ -2611,6 +2753,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x8d
     //LEA Gw
+    @Test
     public void testLeaGw() {
         newInstruction(0x8d);
         CPU_Regs.reg_ebx.dword(0xFF);
@@ -2631,6 +2774,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x8e
     //MOV Sw,Ew
+    @Test
     public void testMovSwEw() {
         newInstruction(0x8e);
         pushIb((byte) 0xC1);
@@ -2676,6 +2820,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x8f
     //POP Ew
+    @Test
     public void testPopEw() {
         newInstruction(0x8f);
         pushIb((byte) 0xC3);
@@ -2699,6 +2844,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x91
     //XCHG CX,AX
+    @Test
     public void testXchgCxAx() {
         newInstruction(0x91);
         CPU_Regs.reg_eax.dword(0xAAAA1234);
@@ -2710,6 +2856,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x92
     //XCHG DX,AX
+    @Test
     public void testXchgDxAx() {
         newInstruction(0x92);
         CPU_Regs.reg_eax.dword(0xAAAA1234);
@@ -2721,6 +2868,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x93
     //XCHG BX,AX
+    @Test
     public void testXchgBxAx() {
         newInstruction(0x93);
         CPU_Regs.reg_eax.dword(0xAAAA1234);
@@ -2732,6 +2880,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x94
     //XCHG SP,AX
+    @Test
     public void testXchgSpAx() {
         newInstruction(0x94);
         CPU_Regs.reg_eax.dword(0xAAAA1234);
@@ -2743,6 +2892,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x95
     //XCHG BP,AX
+    @Test
     public void testXchgBpAx() {
         newInstruction(0x95);
         CPU_Regs.reg_eax.dword(0xAAAA1234);
@@ -2754,6 +2904,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x96
     //XCHG SI,AX
+    @Test
     public void testXchgSiAx() {
         newInstruction(0x96);
         CPU_Regs.reg_eax.dword(0xAAAA1234);
@@ -2765,6 +2916,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x97
     //XCHG DI,AX
+    @Test
     public void testXchgDiAx() {
         newInstruction(0x97);
         CPU_Regs.reg_eax.dword(0xAAAA1234);
@@ -2776,6 +2928,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x98
     //CBW
+    @Test
     public void testCbw() {
         newInstruction(0x98);
         CPU_Regs.reg_eax.dword(0x4444AB01);
@@ -2790,6 +2943,7 @@ public class testPrefix_none extends InstructionsTestCase {
 
     // 0x99
     //CWD
+    @Test
     public void testCwd() {
         newInstruction(0x99);
         CPU_Regs.reg_eax.dword(0xFFF);

@@ -17,9 +17,13 @@ import jdos.misc.setup.Prop_multival_remain;
 import jdos.misc.setup.Prop_string;
 import jdos.misc.setup.Property;
 import jdos.misc.setup.Section_prop;
-import junit.framework.TestCase;
 
-public abstract class InstructionsTestCase extends TestCase {
+import org.junit.After;
+import org.junit.Before;
+
+import static org.junit.Assert.assertTrue;
+
+public abstract class InstructionsTestSupport {
     protected final static int MEM_BASE_DS = 0x2000;
     protected final static int MEM_BASE_SS = 0x3000;
     // static CPU.CPU_Decoder decoder = Core_normal.CPU_Core_Normal_Run;
@@ -622,10 +626,8 @@ public abstract class InstructionsTestCase extends TestCase {
         CPU_Regs.reg_edi.dword(0);
     }
 
-    @Override
-    protected void setUp() throws java.lang.Exception {
-        super.setUp();
-
+    @Before
+    public void setUp() {
         CPU.initialize();
 
         Compiler.alwayUseFastVersion = true;
@@ -674,10 +676,9 @@ public abstract class InstructionsTestCase extends TestCase {
         Compiler.min_block_size = 1;
     }
 
-    @Override
-    protected void tearDown() throws java.lang.Exception {
+    @After
+    public void tearDown() {
         dosbox_prop.ExecuteDestroy(true);
         cpu_prop.ExecuteDestroy(true);
-        super.tearDown();
     }
 }

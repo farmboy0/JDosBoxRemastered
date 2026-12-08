@@ -4,9 +4,14 @@ import jdos.cpu.CPU_Regs;
 import jdos.cpu.Flags;
 import jdos.hardware.RAM;
 
-public class testPrefix_66 extends InstructionsTestCase {
+import org.junit.Test;
+
+import static org.junit.Assert.assertTrue;
+
+public class Prefix66Test extends InstructionsTestSupport {
     // 0x201
     // ADD Ed,Gd
+    @Test
     public void testAddEdGd() {
         runRegsd(0x201, 1001, 2, false, 1003, 2002);
         runRegd(0x201, 1, -2, false, -1);
@@ -22,6 +27,7 @@ public class testPrefix_66 extends InstructionsTestCase {
 
     // 0x203
     // ADD Gd,Ed
+    @Test
     public void testAddGdEd() {
         runRegsd(0x203, 1001, 2, true, 1003, 2002);
         runRegd(0x203, 1, -2, true, -1);
@@ -37,6 +43,7 @@ public class testPrefix_66 extends InstructionsTestCase {
 
     // 0x205
     // ADD EAX,Id
+    @Test
     public void testAddEaxId() {
         newInstruction(0x205);
         CPU_Regs.reg_eax.word(1);
@@ -70,6 +77,7 @@ public class testPrefix_66 extends InstructionsTestCase {
 
     // 0x206
     //PUSH ES
+    @Test
     public void testPushES() {
         newInstruction(0x206);
         CPU_Regs.reg_esp.dword(0x100);
@@ -81,6 +89,7 @@ public class testPrefix_66 extends InstructionsTestCase {
 
     // 0x207
     //POP ES
+    @Test
     public void testPopES() {
         newInstruction(0x207);
         CPU_Regs.reg_esp.dword(0xFC);
@@ -92,6 +101,7 @@ public class testPrefix_66 extends InstructionsTestCase {
 
     // 0x209
     //OR Ed,Gd
+    @Test
     public void testOrEdGd() {
         runRegsd(0x209, 1, 2, false, 3, 1);
         runRegd(0x209, 0, 0, false, 0);
@@ -102,6 +112,7 @@ public class testPrefix_66 extends InstructionsTestCase {
 
     // 0x20B
     //OR Gd,Ed
+    @Test
     public void testOrGdEd() {
         runRegsd(0x20b, 1, 2, true, 3, 1);
         runRegd(0x20b, 0, 0, true, 0);
@@ -112,6 +123,7 @@ public class testPrefix_66 extends InstructionsTestCase {
 
     // 0x20D
     //OR EAX,Id
+    @Test
     public void testOrEaxId() {
         newInstruction(0x20D);
         CPU_Regs.reg_eax.dword = 1;
@@ -134,6 +146,7 @@ public class testPrefix_66 extends InstructionsTestCase {
 
     // 0x20E
     //PUSH CS
+    @Test
     public void testPushCS() {
         newInstruction(0x20E);
         CPU_Regs.reg_esp.dword(0x100);

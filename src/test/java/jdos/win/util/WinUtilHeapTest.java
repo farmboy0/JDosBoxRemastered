@@ -1,9 +1,13 @@
 package jdos.win.util;
 
 import jdos.win.utils.Heap;
-import junit.framework.TestCase;
 
-public class testHeap extends TestCase {
+import org.junit.Test;
+
+import static org.junit.Assert.assertTrue;
+
+public class WinUtilHeapTest {
+    @Test
     public void testAlloc() {
         Heap heap = new Heap(0x01000000L, 0xFFFF0000L);
         long a = heap.alloc(0x100, false);
@@ -14,6 +18,7 @@ public class testHeap extends TestCase {
         assertTrue(c == 0x01001000);
     }
 
+    @Test
     public void testAllocAt() {
         Heap heap = new Heap(0x01000000L, 0xFFFF0000L);
         long a = heap.alloc(0x40000000, 0x01000000);
@@ -26,6 +31,7 @@ public class testHeap extends TestCase {
         assertTrue(d == 0x10000000L);
     }
 
+    @Test
     public void testGetNext() {
         Heap heap = new Heap(0x01000000L, 0xFFFF0000L);
         long a = heap.alloc(0x40000000, 0x01000000);

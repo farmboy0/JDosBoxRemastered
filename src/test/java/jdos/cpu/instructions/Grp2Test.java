@@ -5,7 +5,11 @@ import jdos.cpu.Flags;
 import jdos.cpu.core_dynamic.Compiler;
 import jdos.hardware.Memory;
 
-public class testGrp2 extends InstructionsTestCase {
+import org.junit.Test;
+
+import static org.junit.Assert.assertTrue;
+
+public class Grp2Test extends InstructionsTestSupport {
     // 0xc0
     //GRP2 Eb,Ib
     // 0xc1
@@ -116,41 +120,50 @@ public class testGrp2 extends InstructionsTestCase {
         }
     }
 
+    @Test
     public void testEbIb_rol() {
         rolb(0xc0);
     }
 
+    @Test
     public void testEb1_rol() {
         rolb(0xd0);
     }
 
+    @Test
     public void testEbCl_rol() {
         rolb(0xd2);
     }
 
+    @Test
     public void testEwIb_rol() {
         rolb(0xc1);
     }
 
+    @Test
     public void testEw1_rol() {
         rolb(0xd1);
     }
 
+    @Test
     public void testEwCl_rol() {
         rolb(0xd3);
     }
 
     /* GRP2 Ed,Ib */
+    @Test
     public void testEdIb_rol() {
         rolb(0x2c1);
     }
 
     /* GRP2 Ed,1 */
+    @Test
     public void testEd1_rol() {
         rolb(0x2d1);
     }
 
     /* GRP2 Ed,CL */
+    @Test
     public void testEdCl_rol() {
         rolb(0x2d3);
     }
@@ -259,41 +272,50 @@ public class testGrp2 extends InstructionsTestCase {
         }
     }
 
+    @Test
     public void testEbIb_ror() {
         rorb(0xc0);
     }
 
+    @Test
     public void testEb1_ror() {
         rorb(0xd0);
     }
 
+    @Test
     public void testEbCl_ror() {
         rorb(0xd2);
     }
 
+    @Test
     public void testEwIb_ror() {
         rorb(0xc1);
     }
 
+    @Test
     public void testEw1_ror() {
         rorb(0xd1);
     }
 
+    @Test
     public void testEwCl_ror() {
         rorb(0xd2);
     }
 
     /* GRP2 Ed,Ib */
+    @Test
     public void testEdIb_ror() {
         rorb(0x2c1);
     }
 
     /* GRP2 Ed,1 */
+    @Test
     public void testEd1_ror() {
         rorb(0x2d1);
     }
 
     /* GRP2 Ed,CL */
+    @Test
     public void testEdCl_ror() {
         rorb(0x2d3);
     }
@@ -455,41 +477,50 @@ public class testGrp2 extends InstructionsTestCase {
         }
     }
 
+    @Test
     public void testEbIb_rcl() {
         rclb(0xc0);
     }
 
+    @Test
     public void testEb1_rcl() {
         rclb(0xd0);
     }
 
+    @Test
     public void testEbCl_rcl() {
         rclb(0xd2);
     }
 
+    @Test
     public void testEwIb_rcl() {
         rclb(0xc1);
     }
 
+    @Test
     public void testEw1_rcl() {
         rclb(0xd1);
     }
 
+    @Test
     public void testEwCl_rcl() {
         rclb(0xd3);
     }
 
     /* GRP2 Ed,Ib */
+    @Test
     public void testEdIb_rcl() {
         rclb(0x2c1);
     }
 
     /* GRP2 Ed,1 */
+    @Test
     public void testEd1_rcl() {
         rclb(0x2d1);
     }
 
     /* GRP2 Ed,CL */
+    @Test
     public void testEdCl_rcl() {
         rclb(0x2d3);
     }
@@ -662,41 +693,50 @@ public class testGrp2 extends InstructionsTestCase {
         }
     }
 
+    @Test
     public void testEbIb_rcr() {
         rcrb(0xc0);
     }
 
+    @Test
     public void testEb1_rcr() {
         rcrb(0xd0);
     }
 
+    @Test
     public void testEbCl_rcr() {
         rcrb(0xd2);
     }
 
+    @Test
     public void testEwIb_rcr() {
         rcrb(0xc1);
     }
 
+    @Test
     public void testEw1_rcr() {
         rcrb(0xd1);
     }
 
+    @Test
     public void testEwCl_rcr() {
         rcrb(0xd3);
     }
 
     /* GRP2 Ed,Ib */
+    @Test
     public void testEdIb_rcr() {
         rcrb(0x2c1);
     }
 
     /* GRP2 Ed,1 */
+    @Test
     public void testEd1_rcr() {
         rcrb(0x2d1);
     }
 
     /* GRP2 Ed,CL */
+    @Test
     public void testEdCl_rcr() {
         rcrb(0x2d3);
     }
@@ -809,41 +849,50 @@ public class testGrp2 extends InstructionsTestCase {
         }
     }
 
+    @Test
     public void testEbIb_shl() {
         shlb(0xc0);
     }
 
+    @Test
     public void testEb1_shl() {
         shlb(0xd0);
     }
 
+    @Test
     public void testEbCl_shl() {
         shlb(0xd2);
     }
 
+    @Test
     public void testEwIb_shl() {
         shlb(0xc1);
     }
 
+    @Test
     public void testEw1_shl() {
         shlb(0xd1);
     }
 
+    @Test
     public void testEwCl_shl() {
         shlb(0xd3);
     }
 
     /* GRP2 Ed,Ib */
+    @Test
     public void testEdIb_shl() {
         shlb(0x2c1);
     }
 
     /* GRP2 Ed,1 */
+    @Test
     public void testEd1_shl() {
         shlb(0x2d1);
     }
 
     /* GRP2 Ed,CL */
+    @Test
     public void testEdCl_shl() {
         shlb(0x2d3);
     }
@@ -969,41 +1018,50 @@ public class testGrp2 extends InstructionsTestCase {
             assertTrue(!Flags.get_CF());
     }
 
+    @Test
     public void testEbIb_shr() {
         shrb(0xc0);
     }
 
+    @Test
     public void testEb1_shr() {
         shrb(0xd0);
     }
 
+    @Test
     public void testEbCl_shr() {
         shrb(0xd2);
     }
 
+    @Test
     public void testEwIb_shr() {
         shrb(0xc1);
     }
 
+    @Test
     public void testEw1_shr() {
         shrb(0xd1);
     }
 
+    @Test
     public void testEwCl_shr() {
         shrb(0xd3);
     }
 
     /* GRP2 Ed,Ib */
+    @Test
     public void testEdIb_shr() {
         shrb(0x2c1);
     }
 
     /* GRP2 Ed,1 */
+    @Test
     public void testEd1_shr() {
         shrb(0x2d1);
     }
 
     /* GRP2 Ed,CL */
+    @Test
     public void testEdCl_shr() {
         shrb(0x2d3);
     }
@@ -1129,46 +1187,55 @@ public class testGrp2 extends InstructionsTestCase {
     }
 
     /* GRP2 Eb,Ib */
+    @Test
     public void testEbIb_sar() {
         sarb(0xc0);
     }
 
     /* GRP2 Eb,1 */
+    @Test
     public void testEb1_sar() {
         sarb(0xd0);
     }
 
     /* GRP2 Eb,CL */
+    @Test
     public void testEbCl_sar() {
         sarb(0xd2);
     }
 
     /* GRP2 Ew,Ib */
+    @Test
     public void testEwIb_sar() {
         sarb(0xc1);
     }
 
     /* GRP2 Ew,1 */
+    @Test
     public void testEw1_sar() {
         sarb(0xd1);
     }
 
     /* GRP2 Ew,CL */
+    @Test
     public void testEwCl_sar() {
         sarb(0xd3);
     }
 
     /* GRP2 Ed,Ib */
+    @Test
     public void testEdIb_sar() {
         sarb(0x2c1);
     }
 
     /* GRP2 Ed,1 */
+    @Test
     public void testEd1_sar() {
         sarb(0x2d1);
     }
 
     /* GRP2 Ed,CL */
+    @Test
     public void testEdCl_sar() {
         sarb(0x2d3);
     }

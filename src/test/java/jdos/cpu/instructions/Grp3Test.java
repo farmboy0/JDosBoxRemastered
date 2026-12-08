@@ -5,11 +5,16 @@ import jdos.cpu.Flags;
 import jdos.cpu.core_dynamic.Compiler;
 import jdos.hardware.Memory;
 
-public class testGrp3 extends InstructionsTestCase {
+import org.junit.Test;
+
+import static org.junit.Assert.assertTrue;
+
+public class Grp3Test extends InstructionsTestSupport {
     // 0xf6
     //GRP3 Eb(,Ib)
     // 0xf7
     //GRP3 Ew(,Iw)
+    @Test
     public void testEbIb() {
         newInstruction(0xf6);
         pushIb((byte) 0xc3);
@@ -54,6 +59,7 @@ public class testGrp3 extends InstructionsTestCase {
         assertTrue(!Flags.get_ZF());
     }
 
+    @Test
     public void testNotEb() {
         newInstruction(0xf6);
         pushIb((byte) (0xc3 + (2 << 3)));
@@ -75,6 +81,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writeb(MEM_BASE_DS + 1, 0);
     }
 
+    @Test
     public void testNegEb() {
         newInstruction(0xf6);
         pushIb((byte) (0xc3 + (3 << 3)));
@@ -96,6 +103,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writeb(MEM_BASE_DS + 1, 0);
     }
 
+    @Test
     public void testMulAlEb() {
         newInstruction(0xf6);
         pushIb((byte) (0xc3 + (4 << 3)));
@@ -119,6 +127,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writeb(MEM_BASE_DS + 1, 0);
     }
 
+    @Test
     public void testIMulAlEb() {
         newInstruction(0xf6);
         pushIb((byte) (0xc3 + (5 << 3)));
@@ -142,6 +151,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writeb(MEM_BASE_DS + 1, 0);
     }
 
+    @Test
     public void testDivAlEb() {
         newInstruction(0xf6);
         pushIb((byte) (0xc3 + (6 << 3)));
@@ -163,6 +173,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writeb(MEM_BASE_DS + 1, 0);
     }
 
+    @Test
     public void testIDivAlEb() {
         newInstruction(0xf6);
         pushIb((byte) (0xc3 + (7 << 3)));
@@ -184,6 +195,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writeb(MEM_BASE_DS + 1, 0);
     }
 
+    @Test
     public void testEwIw() {
         newInstruction(0xf7);
         pushIb((byte) 0xc3);
@@ -221,6 +233,7 @@ public class testGrp3 extends InstructionsTestCase {
         assertTrue(!Flags.get_ZF());
     }
 
+    @Test
     public void testNotEw() {
         newInstruction(0xf7);
         pushIb((byte) (0xc3 + (2 << 3)));
@@ -242,6 +255,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writew(MEM_BASE_DS + 2, 0);
     }
 
+    @Test
     public void testNegEw() {
         newInstruction(0xf7);
         pushIb((byte) (0xc3 + (3 << 3)));
@@ -263,6 +277,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writew(MEM_BASE_DS + 2, 0);
     }
 
+    @Test
     public void testMulAxEw() {
         newInstruction(0xf7);
         pushIb((byte) (0xc3 + (4 << 3)));
@@ -287,6 +302,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writew(MEM_BASE_DS + 2, 0);
     }
 
+    @Test
     public void testIMulAxEw() {
         newInstruction(0xf7);
         pushIb((byte) (0xc3 + (5 << 3)));
@@ -311,6 +327,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writew(MEM_BASE_DS + 2, 0);
     }
 
+    @Test
     public void testDivAxEw() {
         newInstruction(0xf7);
         pushIb((byte) (0xc3 + (6 << 3)));
@@ -335,6 +352,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writew(MEM_BASE_DS + 2, 0);
     }
 
+    @Test
     public void testIDivAxEw() {
         newInstruction(0xf7);
         pushIb((byte) (0xc3 + (7 << 3)));
@@ -359,6 +377,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writew(MEM_BASE_DS + 2, 0);
     }
 
+    @Test
     public void testEdId() {
         newInstruction(0x2f7);
         pushIb((byte) 0xc3);
@@ -396,6 +415,7 @@ public class testGrp3 extends InstructionsTestCase {
         assertTrue(!Flags.get_ZF());
     }
 
+    @Test
     public void testNotEd() {
         newInstruction(0x2f7);
         pushIb((byte) (0xc3 + (2 << 3)));
@@ -417,6 +437,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writed(MEM_BASE_DS + 4, 0);
     }
 
+    @Test
     public void testNegEd() {
         newInstruction(0x2f7);
         pushIb((byte) (0xc3 + (3 << 3)));
@@ -438,6 +459,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writed(MEM_BASE_DS + 4, 0);
     }
 
+    @Test
     public void testMulEaxEd() {
         newInstruction(0x2f7);
         pushIb((byte) (0xc3 + (4 << 3)));
@@ -463,6 +485,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writed(MEM_BASE_DS + 4, 0);
     }
 
+    @Test
     public void testIMulEaxEd() {
         newInstruction(0x2f7);
         pushIb((byte) (0xc3 + (5 << 3)));
@@ -488,6 +511,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writed(MEM_BASE_DS + 4, 0);
     }
 
+    @Test
     public void testDivEaxEd() {
         newInstruction(0x2f7);
         pushIb((byte) (0xc3 + (6 << 3)));
@@ -512,6 +536,7 @@ public class testGrp3 extends InstructionsTestCase {
         Memory.mem_writed(MEM_BASE_DS + 4, 0);
     }
 
+    @Test
     public void testIDivEaxEd() {
         newInstruction(0x2f7);
         pushIb((byte) (0xc3 + (7 << 3)));

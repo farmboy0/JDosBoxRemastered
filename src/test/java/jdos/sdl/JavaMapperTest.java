@@ -1,6 +1,7 @@
 package jdos.sdl;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
@@ -10,15 +11,22 @@ import jdos.gui.KeyboardKey;
 import jdos.gui.Mapper;
 import jdos.hardware.Pic;
 
-import junit.framework.TestCase;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
 
-public class JavaMapperTest extends TestCase {
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+public class JavaMapperTest {
     private File tempDir;
     private String oldMapperFile;
     private Pic.Pic_queue oldPicQueue;
 
-    @Override
-    protected void setUp() throws Exception {
+    @Before
+    public void setUp() throws IOException {
         // JavaMapper state is process wide; start every test from a rebuilt default layout.
         // The mapper file is redirected to a throw-away directory so tests never touch the real one.
         tempDir = Files.createTempDirectory("javamapper-test").toFile();
@@ -33,8 +41,8 @@ public class JavaMapperTest extends TestCase {
         JavaMapper.MAPPER_Init();
     }
 
-    @Override
-    protected void tearDown() throws Exception {
+    @After
+    public void tearDown() throws IOException {
         Files.deleteIfExists(new File(tempDir, "mapper.txt").toPath());
         Files.deleteIfExists(tempDir.toPath());
         JavaMapper.mapperfile = oldMapperFile;
@@ -84,6 +92,7 @@ public class JavaMapperTest extends TestCase {
             NativeKeyEvent.CHAR_UNDEFINED, location);
     }
 
+    @Test
     public void testRegisteredHandlerGetsDefaultBind() {
         String event = "test1event";
         JavaMapper.MAPPER_AddHandler(pressed -> {
@@ -97,6 +106,7 @@ public class JavaMapperTest extends TestCase {
             line.contains("\"key " + NativeKeyEvent.VC_F5 + " mod1\""));
     }
 
+    @Test
     public void testDefaultHandlerChordFiresHandler() {
         boolean[] fired = new boolean[1];
         String event = "test2event";
@@ -132,27 +142,32 @@ public class JavaMapperTest extends TestCase {
         assertEquals("releasing the modifier must disarm Mod" + mod, 0, JavaMapper.mapper.mods);
     }
 
+    @Test
     public void testMod1ChordFiresWithLeftControl() {
         assertModChordFires(NativeKeyEvent.VC_CONTROL, Mapper.MMOD1, NativeKeyEvent.KEY_LOCATION_LEFT,
             "test12ctrlleft", "test12ctrlleftbutton");
     }
 
+    @Test
     public void testMod1ChordFiresWithRightControl() {
         assertModChordFires(NativeKeyEvent.VC_CONTROL, Mapper.MMOD1, NativeKeyEvent.KEY_LOCATION_RIGHT,
             "test12ctrlright", "test12ctrlrightbutton");
     }
 
+    @Test
     public void testMod2ChordFiresWithLeftAlt() {
         assertModChordFires(NativeKeyEvent.VC_ALT, Mapper.MMOD2, NativeKeyEvent.KEY_LOCATION_LEFT,
             "test12altleft", "test12altleftbutton");
     }
 
+    @Test
     public void testMod2ChordFiresWithRightAlt() {
         assertModChordFires(NativeKeyEvent.VC_ALT, Mapper.MMOD2, NativeKeyEvent.KEY_LOCATION_RIGHT,
             "test12altright", "test12altrightbutton");
     }
 
-    public void testDefaultModifierBindsCoverBothKeySides() throws Exception {
+    @Test
+    public void testDefaultModifierBindsCoverBothKeySides() throws IOException {
         File mapper = mapperFile();
         Files.deleteIfExists(mapper.toPath());
 
@@ -172,6 +187,7 @@ public class JavaMapperTest extends TestCase {
             line.contains("\"key " + key + " right\""));
     }
 
+    @Test
     public void testReleasingLeftAltDisarmsMod2() {
         int[] hits = new int[1];
         String event = "test13releasealt";
@@ -197,6 +213,7 @@ public class JavaMapperTest extends TestCase {
         assertEquals("re-arming left Alt must fire the Mod2 chord again", 2, hits[0]);
     }
 
+    @Test
     public void testFunctionKeysTranslateToTheirOwnNativeCodes() {
         int[] mapKeys = { Mapper.MapKeys.MK_f1, Mapper.MapKeys.MK_f2, Mapper.MapKeys.MK_f3, Mapper.MapKeys.MK_f4,
             Mapper.MapKeys.MK_f5, Mapper.MapKeys.MK_f6, Mapper.MapKeys.MK_f7, Mapper.MapKeys.MK_f8,
@@ -212,7 +229,8 @@ public class JavaMapperTest extends TestCase {
         }
     }
 
-    public void testF11AndF12HandlerBindsUseTheirOwnKeys() throws Exception {
+    @Test
+    public void testF11AndF12HandlerBindsUseTheirOwnKeys() throws IOException {
         boolean[] f11Fired = new boolean[1];
         boolean[] f12Fired = new boolean[1];
         String f11Event = "test11f11";
@@ -253,6 +271,7 @@ public class JavaMapperTest extends TestCase {
         assertTrue("Mod1+F12 must invoke the F12 handler", f12Fired[0]);
     }
 
+    @Test
     public void testReinitDoesNotDuplicateHandlerBinds() {
         String event = "test3event";
         JavaMapper.MAPPER_AddHandler(pressed -> {
@@ -268,6 +287,7 @@ public class JavaMapperTest extends TestCase {
             countBinds(lineFor(binds, "hand_" + event)));
     }
 
+    @Test
     public void testKeyAndModifierBindsSurviveInit() {
         String binds = JavaMapper.MAPPER_Binds();
 
@@ -289,7 +309,8 @@ public class JavaMapperTest extends TestCase {
             mod2.contains("\"key " + NativeKeyEvent.VC_ALT + " right\""));
     }
 
-    public void testInitEmitsDefaultConfigWhenAbsent() throws Exception {
+    @Test
+    public void testInitEmitsDefaultConfigWhenAbsent() throws IOException {
         String event = "emit1event";
         JavaMapper.MAPPER_AddHandler(pressed -> {
         }, NativeKeyEvent.VC_F8, Mapper.MMOD1, event, "emit1button");
@@ -310,7 +331,8 @@ public class JavaMapperTest extends TestCase {
         }
     }
 
-    public void testInitKeepsExistingMapperConfig() throws Exception {
+    @Test
+    public void testInitKeepsExistingMapperConfig() throws IOException {
         File mapper = mapperFile();
         String sentinel = "hand_legacy \"key 10\"\n";
         Files.writeString(mapper.toPath(), sentinel, StandardCharsets.UTF_8);
@@ -322,7 +344,8 @@ public class JavaMapperTest extends TestCase {
             Files.readString(mapper.toPath(), StandardCharsets.UTF_8));
     }
 
-    public void testMapperFileOverridesOnlyListedEvents() throws Exception {
+    @Test
+    public void testMapperFileOverridesOnlyListedEvents() throws IOException {
         String overrideEvent = "test7override";
         String keptEvent = "test7kept";
         JavaMapper.MAPPER_AddHandler(pressed -> {
@@ -358,7 +381,8 @@ public class JavaMapperTest extends TestCase {
             Files.readString(mapper.toPath(), StandardCharsets.UTF_8));
     }
 
-    public void testBindsTextIsPureGeneratorWithoutFileIo() throws Exception {
+    @Test
+    public void testBindsTextIsPureGeneratorWithoutFileIo() throws IOException {
         String binds = JavaMapper.MAPPER_Binds();
 
         for (JavaMapper.DefaultKey key : KeyboardKey.DefaultKeys) {
@@ -374,7 +398,8 @@ public class JavaMapperTest extends TestCase {
         assertFalse("MAPPER_Binds must not write the mapper file", mapper.exists());
     }
 
-    public void testFileBindReplacesDefaultFiring() throws Exception {
+    @Test
+    public void testFileBindReplacesDefaultFiring() throws IOException {
         boolean[] fired = new boolean[1];
         String event = "test8overridefired";
         JavaMapper.MAPPER_AddHandler(pressedFn -> fired[0] = pressedFn, NativeKeyEvent.VC_F5, 0, event,
@@ -391,6 +416,7 @@ public class JavaMapperTest extends TestCase {
         assertTrue("the file bind must fire the handler", fired[0]);
     }
 
+    @Test
     public void testHandlerRetriggersAfterReinit() {
         int[] hits = new int[1];
         String event = "test9reinitfire";
@@ -410,7 +436,8 @@ public class JavaMapperTest extends TestCase {
         assertEquals("the handler must fire again after re-initialisation", 2, hits[0]);
     }
 
-    public void testRepeatedEventLineAppendsBinds() throws Exception {
+    @Test
+    public void testRepeatedEventLineAppendsBinds() throws IOException {
         String event = "test10append";
         JavaMapper.MAPPER_AddHandler(pressed -> {
         }, NativeKeyEvent.VC_F4, Mapper.MMOD1, event, "test10appendbutton");
@@ -427,6 +454,7 @@ public class JavaMapperTest extends TestCase {
             countBinds(lineFor(binds, "hand_" + event)));
     }
 
+    @Test
     public void testReinitKeepsSingleKeyAndBothModifierSides() {
         JavaMapper.MAPPER_Init();
 
