@@ -4,23 +4,32 @@ import jdos.Dosbox;
 import jdos.cpu.CPU;
 import jdos.cpu.CPU_Regs;
 import jdos.cpu.Callback;
+import jdos.cpu.Paging;
 import jdos.cpu.instructions.InstructionsTestSupport;
 import jdos.hardware.Memory;
 
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertTrue;
 
-@Ignore("FIXME: inherited from master; PageFaultException in Paging during setUp")
 public class KernelHeapTest extends InstructionsTestSupport {
     KernelMemory memory;
     Interrupts interrupts;
+    private int savedLinkStart;
 
     @Before
     public void initKernelHeap() {
+        savedLinkStart = Paging.LINK_START;
+
+        // Same setup as Win.internalRun: without it, the first-1MB page mappings
+        // redirect the kernel page table writes and paging faults during setup.
+        Paging.PAGING_ShutDown.call(null);
+        Paging.LINK_START = 0;
+        Paging.PAGING_Init.call(null);
+        Memory.clear();
+
         CPU.cpu.code.big = true;
 
         CPU.CPU_SetSegGeneralCS(0);
@@ -44,6 +53,8 @@ public class KernelHeapTest extends InstructionsTestSupport {
     @After
     public void resetCallbackHandler() {
         Callback.inHandler = 0;
+        Paging.LINK_START = savedLinkStart;
+        Paging.PAGING_Init.call(null);
     }
 
     @Test
@@ -51,6 +62,13 @@ public class KernelHeapTest extends InstructionsTestSupport {
         int p = memory.kmalloc(16);
         Memory.mem_writed(p, 0x12345678);
         assertTrue(Memory.mem_readb(p + 1) == 0x56);
+    }
+
+    @Test
+    public void testLowMemoryIdentityMapping() {
+        Memory.mem_writed(0x100000, 0xDEADBEEF);
+        assertTrue(Memory.mem_readd(0x100000) == 0xDEADBEEF);
+        assertTrue(Memory.phys_readd(0x100000) == 0xDEADBEEF);
     }
 
     @Test
@@ -75,7 +93,8 @@ public class KernelHeapTest extends InstructionsTestSupport {
     @Test
     public void testPageFault() {
         CPU_Regs.reg_esp.dword = memory.kmalloc(1024) + 1024;
-        final KernelHeap heap = new KernelHeap(memory, memory.kernel_directory, 0xD0000000, 0xD0001000, 0xD0002000,
+        // KernelHeap takes long addresses; the L suffix avoids sign-extending the int literals.
+        final KernelHeap heap = new KernelHeap(memory, memory.kernel_directory, 0xD0000000L, 0xD0001000L, 0xD0002000L,
             false, false);
         Callback.Handler cb = new Callback.Handler() {
             @Override
