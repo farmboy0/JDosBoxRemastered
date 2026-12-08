@@ -415,7 +415,8 @@ public class SoftFPU {
 
     private static void FPU_FCOM(/*Bitu*/int st, /*Bitu*/int other) {
         if (fpu.tags[st] != TAG_Valid && fpu.tags[st] != TAG_Zero
-            || fpu.tags[other] != TAG_Valid && fpu.tags[other] != TAG_Zero) {
+            || fpu.tags[other] != TAG_Valid && fpu.tags[other] != TAG_Zero
+            || MicroDouble.isNaN(fpu.regs[st].d) || MicroDouble.isNaN(fpu.regs[other].d)) {
             FPU_SET_C3(1);
             FPU_SET_C2(1);
             FPU_SET_C0(1);
@@ -502,10 +503,23 @@ public class SoftFPU {
             FPU_SET_C0(1);
             return;
         }
-        if (MicroDouble.isZero(fpu.regs[fpu.top].d)) //zero or normalized number.
+        if (MicroDouble.isNaN(fpu.regs[fpu.top].d)) {
+            FPU_SET_C3(0);
+            FPU_SET_C2(0);
+            FPU_SET_C0(1);
+        } else if (MicroDouble.isInfinite(fpu.regs[fpu.top].d)) {
+            FPU_SET_C3(0);
+            FPU_SET_C2(1);
+            FPU_SET_C0(1);
+        } else if (MicroDouble.isZero(fpu.regs[fpu.top].d)) //zero
         {
             FPU_SET_C3(1);
             FPU_SET_C2(0);
+            FPU_SET_C0(0);
+        } else if ((fpu.regs[fpu.top].d & 0x7ff0000000000000L) == 0) //denormal: zero exponent, non-zero mantissa
+        {
+            FPU_SET_C3(1);
+            FPU_SET_C2(1);
             FPU_SET_C0(0);
         } else {
             FPU_SET_C3(0);
