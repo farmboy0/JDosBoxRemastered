@@ -537,10 +537,15 @@ public class FPU {
             FPU_SET_C3(0);
             FPU_SET_C2(1);
             FPU_SET_C0(1);
-        } else if (regs[top] == 0.0) //zero or normalized number.
+        } else if (regs[top] == 0.0) //zero (including -0.0)
         {
             FPU_SET_C3(1);
             FPU_SET_C2(0);
+            FPU_SET_C0(0);
+        } else if ((bits & 0x7ff0000000000000L) == 0) //denormal: exponent field zero, mantissa non-zero
+        {
+            FPU_SET_C3(1);
+            FPU_SET_C2(1);
             FPU_SET_C0(0);
         } else {
             FPU_SET_C3(0);
